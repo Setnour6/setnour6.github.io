@@ -233,6 +233,48 @@ clearCacheBtn.addEventListener('click', () => {
     setTimeout(() => location.reload(), 1200);
 });
 
+// Color settings: bubble color applies live; background color requires Apply button
+const bgColorInput = document.getElementById('bg-color');
+const bubbleColorInput = document.getElementById('bubble-color');
+const applyBgColorBtn = document.getElementById('apply-bg-color');
+const savedBgColor = localStorage.getItem('bgColor');
+const savedBubbleColor = localStorage.getItem('bubbleColor');
+
+function applyBubbleColor(color) {
+    if (!color) return;
+    document.documentElement.style.setProperty('--bubble-color', color);
+    document.querySelectorAll('#meta-layer .metaball').forEach(m => {
+        m.style.background = color;
+    });
+    document.querySelectorAll('#grid-layer .grid-bubble').forEach(g => {
+        g.style.borderColor = color;
+    });
+}
+
+function applyBgColor(color) {
+    if (!color) return;
+    document.body.style.backgroundColor = color;
+    localStorage.setItem('bgColor', color);
+}
+
+if (savedBgColor && bgColorInput) bgColorInput.value = savedBgColor;
+if (savedBubbleColor && bubbleColorInput) bubbleColorInput.value = savedBubbleColor;
+if (savedBubbleColor) applyBubbleColor(savedBubbleColor);
+if (savedBgColor) document.body.style.backgroundColor = savedBgColor;
+
+if (bubbleColorInput) {
+    bubbleColorInput.addEventListener('input', (e) => {
+        applyBubbleColor(e.target.value);
+        localStorage.setItem('bubbleColor', e.target.value);
+    });
+}
+if (applyBgColorBtn && bgColorInput) {
+    applyBgColorBtn.addEventListener('click', () => {
+        applyBgColor(bgColorInput.value);
+        showToast('Background color applied');
+    });
+}
+
 function handleAccessibleButton(el, clickHandler) {
     el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -371,9 +413,103 @@ musicBtn.addEventListener('click', () => {
     }
 });
 
+// Music player panel toggle + controls
+const musicPlayer = document.getElementById('music-player');
+const mpBack = document.getElementById('mp-back');
+const mpFwd = document.getElementById('mp-fwd');
+const mpPrev = document.getElementById('mp-prev');
+const mpNext = document.getElementById('mp-next');
+const mpPlay = document.getElementById('mp-play');
+const mpSeek = document.getElementById('mp-seek');
+const mpSeekFill = document.querySelector('.mp-seek-fill');
+const mpTime = document.getElementById('mp-time');
+const mpDur = document.getElementById('mp-dur');
+const mpHide = document.getElementById('mp-hide');
+const mpShow = document.getElementById('mp-show');
+
+function formatTimeShort(s) {
+    s = Math.floor(s || 0);
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+function toggleMusicPlayer() {
+    if (!musicPlayer) return;
+    const show = musicPlayer.style.display === 'none';
+    musicPlayer.style.display = show ? 'flex' : 'none';
+}
+
+if (mpHide) mpHide.addEventListener('click', () => {
+    musicPlayer.style.display = 'none';
+    if (mpShow) mpShow.style.display = 'flex';
+});
+
+if (mpShow) mpShow.addEventListener('click', () => {
+    musicPlayer.style.display = 'flex';
+    mpShow.style.display = 'none';
+});
+
+musicBtn.addEventListener('dblclick', toggleMusicPlayer);
+
+if (mpBack) mpBack.addEventListener('click', () => {
+    bgMusic.currentTime = Math.max(0, bgMusic.currentTime - 10);
+});
+
+if (mpFwd) mpFwd.addEventListener('click', () => {
+    bgMusic.currentTime = Math.min(bgMusic.duration || 0, bgMusic.currentTime + 10);
+});
+
+if (mpPrev) mpPrev.addEventListener('click', () => {
+    bgMusic.currentTime = 0;
+});
+
+if (mpNext) mpNext.addEventListener('click', () => {
+    bgMusic.currentTime = Math.max(0, (bgMusic.duration || 0) - 1);
+});
+
+function updateMpPlayIcon() {
+    if (!mpPlay) return;
+    mpPlay.classList.toggle('playing', isMusicPlaying);
+}
+
+if (mpPlay) mpPlay.addEventListener('click', () => {
+    if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+    } else {
+        bgMusic.play();
+        isMusicPlaying = true;
+    }
+    updateMusicButton();
+    updateMpPlayIcon();
+});
+
+updateMpPlayIcon();
+
+if (mpSeek) {
+    mpSeek.addEventListener('input', (e) => {
+        if (bgMusic.duration) {
+            bgMusic.currentTime = (parseFloat(e.target.value) / 100) * bgMusic.duration;
+        }
+    });
+}
+
+setInterval(() => {
+    if (!bgMusic || !mpSeek) return;
+    if (bgMusic.duration) {
+        const pct = (bgMusic.currentTime / bgMusic.duration) * 100;
+        mpSeek.value = pct;
+        if (mpSeekFill) mpSeekFill.style.width = pct + '%';
+        mpTime.textContent = formatTimeShort(bgMusic.currentTime);
+        mpDur.textContent = formatTimeShort(bgMusic.duration);
+    }
+}, 250);
+
 function activateMusic() {
     isMusicActive = true;
     musicBtn.classList.add('active');
+    if (musicPlayer) musicPlayer.style.display = 'flex';
     bgMusic.volume = 0;
     const saved = parseFloat(localStorage.getItem('musicProgress') || '0');
     const tryPlay = () => {
