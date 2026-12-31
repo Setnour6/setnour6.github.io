@@ -187,6 +187,78 @@ body.aether-open .logo-container {
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
 }
 
+.rainbow-border-evg {
+    position: relative;
+}
+
+.rainbow-border-evg::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 10px;
+    z-index: 1;
+    background: linear-gradient(
+        135deg,
+        #1c1ba6 0%,
+        #0E8DD3 5%,
+        #00ffff 10%,
+        #80FF80 15%,
+        #ffff00 20%,
+        #FF8A4A 25%,
+        #ff1493 30%,
+        #C520BB 35%,
+        #8a2be2 40%,
+        #5323C4 45%,
+        #1c1ba6 50%,
+        #0E8DD3 55%,
+        #00ffff 60%,
+        #80FF80 65%,
+        #ffff00 70%,
+        #FF8A4A 75%,
+        #ff1493 80%,
+        #C520BB 85%,
+        #8a2be2 90%,
+        #5323C4 95%,
+        #1c1ba6 100%
+    );
+    background-size: 200% 200%;
+    animation: rainbowLinear 4s linear infinite;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+    padding: 2px;
+    box-sizing: border-box;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+}
+
+.proj-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(233, 236, 23, 0.15);
+    color: #e9ec17;
+    margin-left: 6px;
+    vertical-align: middle;
+    border: 1px solid rgba(233, 236, 23, 0.35);
+    animation: badgePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px rgba(233, 236, 23, 0.3)); }
+    50% { opacity: 0.7; filter: drop-shadow(0 0 10px rgba(233, 236, 23, 0.6)); }
+}
+
+@keyframes badgePulseEverglow {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px rgba(23, 62, 236, 0.3)); }
+    50% { opacity: 0.7; filter: drop-shadow(0 0 10px rgba(23, 122, 236, 0.6)); }
+}
+
 @keyframes rainbowLinear {
     0%   { background-position: 0% 0%; }
     100%  { background-position: 100% 100%; }
@@ -1092,15 +1164,6 @@ body.aether-open .logo-container {
 }
 
 .aether-subtitle {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
-    text-align: center;
-    margin-top: -12px;
-    font-style: italic;
-    background: transparent;
-}
-
-.aether-question {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.7);
     text-align: center;
@@ -1321,7 +1384,7 @@ body.aether-open .logo-container {
 .mp-arrow {
     width: 16px;
     height: 16px;
-    filter: invert(1) brightness(2);
+    filter: brightness(2);
     transform: scale(1.25);
 }
 
