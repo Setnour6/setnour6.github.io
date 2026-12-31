@@ -24,6 +24,8 @@ h1 {
     z-index: 1;
     overflow: hidden;
     filter: url(#goo);
+    opacity: 1;
+    transition: opacity 0.55s ease;
 }
 
 #grid-layer {
@@ -31,6 +33,10 @@ h1 {
     inset: 0;
     transform: rotate(40deg);
     transform-origin: center center;
+}
+
+body.aether-open #bubble-bg {
+    opacity: 0;
 }
 
 #grid-layer .grid-bubble {
@@ -67,7 +73,15 @@ h1 {
     align-items: center;
     justify-content: center;
     animation: fadeSlideIn 1.2s ease-out;
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
     z-index: 50;
+}
+
+body.aether-open .logo-container {
+    opacity: 0;
+    transform: scale(0.6) translateY(-12px);
+    filter: blur(6px);
+    pointer-events: none;
 }
 .logo {
     max-width: 250px;
@@ -1021,6 +1035,202 @@ h1 {
     opacity: 1;
     pointer-events: auto;
     transform: translateX(-50%) scale(1.04);
+}
+
+/* Project Aether Modal */
+.aether-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(8, 8, 14, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.aether-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.aether-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 150px, rgba(0, 0, 0, 0) 160px); /*original was background: transparent;*/
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    min-width: 320px;
+    max-width: 90vw;
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: aetherFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aether-modal .aether-card,
+.aether-modal .aether-close {
+    pointer-events: auto;
+}
+
+@keyframes aetherFadeIn {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(0.94); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.aether-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.aether-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    margin-top: -12px;
+    font-style: italic;
+    background: transparent;
+}
+
+.aether-question {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-top: -8px;
+    background: transparent;
+}
+
+.aether-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.aether-node {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.aether-connector {
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(180deg,
+        transparent 0%,
+        rgba(120, 180, 255, 0.9) 20%,
+        rgba(180, 120, 255, 0.9) 50%,
+        rgba(120, 180, 255, 0.9) 80%,
+        transparent 100%);
+    filter: blur(1px) drop-shadow(0 0 6px rgba(120, 180, 255, 0.6));
+    animation: stringPulse 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes stringPulse {
+    0%, 100% { opacity: 0.6; filter: blur(1px) drop-shadow(0 0 6px rgba(120, 180, 255, 0.6)); }
+    50% { opacity: 1; filter: blur(0.5px) drop-shadow(0 0 12px rgba(180, 120, 255, 0.9)); }
+}
+
+.aether-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    /*clip-path: polygon(10% 0%, 90% 0%, 100% 20%, 100% 80%, 90% 100%, 10% 100%, 0% 80%, 0% 20%);*/
+    text-decoration: none;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    filter: none;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    width: 50%;
+    min-height: 110%;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+        0 0 0 0px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(120, 180, 255, 0.5);
+}
+
+.aether-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.aether-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    transform: scale(1.03);
+}
+
+.aether-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.aether-card-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.aether-card-build {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.aether-card-build.b60-ib211 {
+    color: #ff7a9a;
+}
+
+.aether-card-build.b60-ib210 {
+    color: #7ab8ff;
+}
+
+.aether-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.aether-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 600px) {
+    .aether-modal {
+        width: 90vw;
+        padding: 32px 24px 24px;
+    }
 }
 
 .music-player {

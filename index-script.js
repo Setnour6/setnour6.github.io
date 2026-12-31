@@ -9,6 +9,12 @@ overlay.classList.remove('show');
 hamburger.classList.remove('open');
 };
 
+const openSidebar = () => {
+sidebar.classList.add('open');
+overlay.classList.add('show');
+hamburger.classList.add('open');
+};
+
 hamburger.addEventListener('click', () => {
     const isOpen = sidebar.classList.toggle('open');
     overlay.classList.toggle('show');
@@ -24,12 +30,6 @@ hamburger.addEventListener('click', () => {
 
 overlay.addEventListener('click', () => {
     closeSidebar();
-});
-
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeSidebar();
-    }
 });
 
 (function() {
@@ -293,6 +293,63 @@ handleAccessibleButton(musicBtn, () => musicBtn.click());
 const exitFocusBtn = document.getElementById('exit-focus-btn');
 handleAccessibleButton(exitFocusBtn, () => exitFocusBtn.click());
 
+// Project Aether functions below
+const aetherLink = document.getElementById('aether-link');
+const aetherModal = document.getElementById('aether-modal');
+const aetherClose = document.getElementById('aether-close');
+const aetherBackdrop = document.getElementById('aether-backdrop');
+const logoContainer = document.querySelector('.logo-container');
+let wasSidebarOpenBeforeAether = false;
+
+function openAether() {
+    if (!aetherModal || aetherModal.style.display === 'flex') return;
+
+    // On mobile, close sidebar if it's open
+    if (window.innerWidth <= 600 && sidebar.classList.contains('open')) {
+        wasSidebarOpenBeforeAether = true;
+        closeSidebar();
+    } else {
+        wasSidebarOpenBeforeAether = false;
+    }
+
+    aetherModal.style.display = 'flex';
+    aetherModal.style.top = '50%';
+    aetherModal.style.left = '50%';
+    aetherModal.style.transform = 'translate(-50%, -50%)';
+    if (aetherBackdrop) aetherBackdrop.classList.add('show');
+    document.body.classList.add('aether-open');
+}
+
+function closeAether() {
+    if (!aetherModal || aetherModal.style.display !== 'flex') return;
+    aetherModal.style.display = 'none';
+    if (aetherBackdrop) aetherBackdrop.classList.remove('show');
+    document.body.classList.remove('aether-open');
+
+    // On mobile, reopen sidebar if it was closed for the modal
+    if (window.innerWidth <= 600 && wasSidebarOpenBeforeAether) {
+        openSidebar();
+        wasSidebarOpenBeforeAether = false;
+    }
+
+    if (aetherLink && sidebar.classList.contains('open')) aetherLink.focus();
+}
+
+if (aetherLink) {
+    aetherLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAether();
+    });
+}
+
+if (aetherClose) {
+    aetherClose.addEventListener('click', closeAether);
+}
+
+if (aetherBackdrop) {
+    aetherBackdrop.addEventListener('click', closeAether);
+}
+
 let lastFocusedElement = null;
 
 function setSidebarTabbable(isOpen) {
@@ -360,6 +417,8 @@ overlay.addEventListener('click', () => {
 });
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+        closeSidebar();
+        closeAether();
         releaseSidebarFocus();
         if (lastFocusedElement) lastFocusedElement.focus();
     }

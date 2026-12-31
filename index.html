@@ -56,6 +56,9 @@
             <a href="projects-pillpack/main.html" title="Pill Pack Hide and Seek" tabindex="0">
                 <img src="media/garrys-mod.svg" alt="GMod" class="icon"> <img src="/projects-pillpack/media/pphns-logo.png" alt="Everglow" class="icon">  Pill Pack Hide and Seek
             </a>
+            <a href="#" id="aether-link" title="Project Aether" tabindex="0">
+                <img src="media/project-aether-logo.png" alt="Project Aether" class="icon"> Project Aether <img src="media/multi-option-connected.svg" alt="Opens an Optional Panel" class="icon">
+            </a>
         </section>
 
         <section>
@@ -210,6 +213,44 @@
     </div>
 
     <div id="overlay" class="overlay"></div>
+
+    <div id="aether-backdrop" class="aether-backdrop"></div>
+    <div id="aether-modal" class="aether-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="aether-title">
+        <div class="aether-title" id="aether-title">Project Aether</div>
+        <div class="aether-subtitle">Setnour6's Documentations</div>
+        <div class="aether-question">Which location of Project Aether do you seek?</div>
+        <div class="aether-flow">
+            <div class="aether-node aether-node-launcher">
+                <a href="https://github.com/Verrial1/aether-launcher-releases" class="aether-card aether-card-launcher" title="Project Aether Launcher">
+                    <span class="aether-card-title">Aether Launcher</span>
+                    <span class="aether-card-desc">Download the launcher</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="https://archive.org/details/projectaether-b60-ib211" class="aether-card aether-card-archive" title="Project Aether itch.io Archive: Build 60, Itch Build 211">
+                    <span class="aether-card-title">itch.io Archive</span>
+                    <span class="aether-card-build b60-ib211">Build 60, Itch Build 211</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="https://archive.org/details/projectaether-b60-ib210" class="aether-card aether-card-archive" title="Project Aether itch.io Archive: Build 60, Itch Build 210">
+                    <span class="aether-card-title">itch.io Archive</span>
+                    <span class="aether-card-build b60-ib210">Build 60, Itch Build 210</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="projects-aether/guides.html" class="aether-card aether-card-archive" title="Project Aether Itch.io Guide-Post Archives" style="background-color: rgba(7, 0, 109, 0.63);">
+                    <span class="aether-card-title">itch.io Guide-Post Archives</span>
+                    <span class="aether-card-desc">Posted Guides for Users and Developers</span>
+                    <span class="aether-card-desc" style="font-size: 10px;">From yours truly</span>
+                </a>
+            </div>
+        </div>
+        <button class="aether-close" id="aether-close" aria-label="Close">&times;</button>
+    </div>
 
     <div id="exit-focus-btn" tabindex="0" aria-label="Exit focus mode" role="button" title="Exit focus mode">
         Exit Focus Mode
