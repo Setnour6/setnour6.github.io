@@ -342,6 +342,38 @@ if (aetherLink) {
     });
 }
 
+// Brief Return
+const centerBtn = document.getElementById('center-btn');
+const centerModal = document.getElementById('center-modal');
+const centerBtnClose = document.getElementById('center-btn-close');
+const centerBackdrop = document.getElementById('center-backdrop');
+
+function openCenterModal() {
+    if (!centerModal || centerModal.style.display === 'flex') return;
+    centerModal.style.display = 'flex';
+    if (centerBackdrop) centerBackdrop.classList.add('show');
+    document.body.classList.add('center-btn-open');
+}
+
+function closeCenterModal() {
+    if (!centerModal || centerModal.style.display !== 'flex') return;
+    centerModal.style.display = 'none';
+    if (centerBackdrop) centerBackdrop.classList.remove('show');
+    document.body.classList.remove('center-btn-open');
+}
+
+if (centerBtn) {
+    window.setTimeout(() => {
+        centerBtn.classList.add('visible');
+    }, 1000);
+    window.setTimeout(() => {
+        centerBtn.classList.add('ready');
+    }, 2600);
+    centerBtn.addEventListener('click', openCenterModal);
+}
+if (centerBtnClose) centerBtnClose.addEventListener('click', closeCenterModal);
+if (centerBackdrop) centerBackdrop.addEventListener('click', closeCenterModal);
+
 if (aetherClose) {
     aetherClose.addEventListener('click', closeAether);
 }
@@ -419,6 +451,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeSidebar();
         closeAether();
+        closeCenterModal();
         releaseSidebarFocus();
         if (lastFocusedElement) lastFocusedElement.focus();
     }

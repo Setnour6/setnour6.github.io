@@ -83,6 +83,173 @@ body.aether-open .logo-container {
     filter: blur(6px);
     pointer-events: none;
 }
+
+.center-btn {
+    position: absolute;
+    top: calc(50% + 140px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    cursor: pointer;
+    color: #fff;
+    font-family: 'SimSunB';
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 40px;
+    background: transparent;
+    border: 2px solid transparent;
+    box-shadow: none;
+    opacity: 0;
+    overflow: hidden;
+    isolation: isolate;
+    transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.center-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    backdrop-filter: blur(16px) saturate(90%);
+    -webkit-backdrop-filter: blur(16px) saturate(90%);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        0 0 6px rgba(120,180,255,0.2);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.center-btn.visible {
+    opacity: 1;
+    animation: centerBtnBorderIn 1.6s ease both;
+}
+
+.center-btn.visible::before {
+    animation: centerBtnBgIn 0.7s ease 0.9s both;
+}
+
+.center-btn.visible .center-btn-text {
+    position: relative;
+    z-index: 1;
+    opacity: 0.65;
+    animation: centerBtnTextIn 0.6s ease 0.9s backwards;
+}
+
+@keyframes centerBtnBorderIn {
+    0% {
+        border-color: transparent;
+    }
+    40% {
+        border-color: transparent;
+    }
+    100% {
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+}
+
+@keyframes centerBtnBgIn {
+    0% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        backdrop-filter: blur(16px) saturate(90%);
+        -webkit-backdrop-filter: blur(16px) saturate(90%);
+    }
+}
+
+@keyframes centerBtnTextIn {
+    0% { opacity: 0; }
+    100% { opacity: 0.65; }
+}
+
+.center-btn.ready:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+    border: 2px solid rgba(255,255,255,0.3);
+    transform: translateX(-50%) scale(1.03);
+}
+
+.center-btn.ready:hover::before {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+}
+
+.center-btn.ready:hover .center-btn-text {
+    opacity: 1;
+}
+
+.center-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    min-width: 320px;
+    max-width: 90vw;
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 32px;
+}
+
+.center-popup-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    font-family: 'SimSunB';
+}
+
+.center-popup-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.85);
+    text-align: left;
+    font-family: 'SimSunB';
+}
+
+.center-popup-body p {
+    margin: 0 0 10px 0;
+}
+
+.center-popup-body p:last-child {
+    margin: 0;
+}
+
+.center-modal .aether-close {
+    pointer-events: auto;
+}
+
+body.center-btn-open .logo-container {
+    opacity: 0;
+    transform: scale(0.6) translateY(-12px);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+body.aether-open .center-btn {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6) translateY(-12px);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+body.center-btn-open .center-btn {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6) translateY(-12px);
+    filter: blur(6px);
+    pointer-events: none;
+}
 .logo {
     max-width: 250px;
     height: auto;
