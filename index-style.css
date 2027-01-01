@@ -366,7 +366,7 @@ body.center-btn-open .center-btn {
     right: -3px;
     bottom: -3px;
     border-radius: 10px;
-    z-index: 1;
+    z-index: -1;
     background: linear-gradient(
         135deg,
         #1c1ba6 0%,
