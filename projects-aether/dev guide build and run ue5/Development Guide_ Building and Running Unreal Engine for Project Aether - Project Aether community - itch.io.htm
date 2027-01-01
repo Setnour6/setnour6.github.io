@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)https://itch.io/t/7409300/development-guide-building-and-running-unreal-engine-for-project-aether -->
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="GENERATOR" content="IBM HomePage Builder 2001 V5.0.0 for Windows">
+  <meta name="msvalidate.01" content="3BB4D18369B9C21326AF7A99FCCC5A09">
+  <meta property="fb:app_id" content="537395183072744">
+  <title>Development Guide: Building and Running Unreal Engine for Project Aether - Project Aether community - itch.io
+  </title>
+  <meta name="csrf_token" value="WyIxcmFDIiwxNzk4NTE1NDc1LCJOSjRNNjRqMUJqNnFNalUiXQ==.lK+Xn9MfJO+3my2luRmBjtvyKwo=">
+  <meta property="og:title"
+    content="Development Guide: Building and Running Unreal Engine for Project Aether - Project Aether community">
+  <meta property="og:site_name" content="itch.io">
+  <meta property="twitter:account_id" content="4503599627724030">
+  <link rel="canonical"
+    href="https://itch.io/t/7409300/development-guide-building-and-running-unreal-engine-for-project-aether">
+  <link rel="manifest" href="https://itch.io/static/manifest.json">
+  <meta name="twitter:site" content="@itchio">
+  <meta name="twitter:title"
+    content="Development Guide: Building and Running Unreal Engine for Project Aether - Project Aether community">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:description"
+    content="This guide presents the instructions and is practically what I have done as of November 14, 2026. You are assumed to have Windows 11 while reading all of this. Prerequisites: Access to Epic Games’ Unr">
+  <script src="https://www.googletagmanager.com/gtag/js?id=G-36R7NPBMLS" async=""></script>
+  <script
+    type="application/ld+json">{"text":"This guide presents the instructions and is practically what I have done as of November 14, 2026. You are assumed to have Windows 11 while reading all of this. Prerequisites: Access to Epic Games’ UnrealEngine group on GitHub, in order to access the UnrealEngine repository and all forks of the repository (we will be using the fork). Git. IDE knowledge. a minimum of 625 GB of free storage space (for a SanDisk Ext. SSD user like myself). The more, the merrier. A powerful computer, and I mean a gaming computer to do all this with less wait times. A lot of patience. In here, you are assumed to know about the prerequisites and about GitHub in general. Instructions listed here are mainly considering Rider to be the IDE of choice. Building Step 1: clone the forked repository with the -b native-spec --single-branch --depth 1 parameters included, where -b is the branch to target (or --branch ), --single-branch is for only having that branch cloned locally, and --depth for how many commit histories you want ( --depth 1 for only the latest commit). You NEED to be on the native-spec branch, as that is where the fork gets updated on. Step 2: Get Ryder v2026.1 or later as the IDE is preferred by the developer. Step 3: run Setup.bat and let it do it’s work. If needed afterwards, delete .idea and\/or .vs folders. Step 4: open default.uprojectdirs . About 2539 projects will be shown under the UnrealEngine solution, and 158 Projects in the Programs solution. There could be more or less projects for you. Step 5: Allow RiderLink to fully install and initialize, and then build UE5. The amount of time for building varies based on system specifications – but in my case, it can take about 2 hours and 20 minutes while the computer is plugged in. Step 6: Launch the engine. I started with 796 GB on my external SSD and ended up having 174 GB free after completion. Running This one is very easy. You just need to launch the Editor from your IDE. Upon launching the engine, you are most likely expected to wait for some shader compilations prompted during loading to compile (at least when I ran it). You may receive an error popup saying “unable to launch .\/UnrealEngine\/Engine\/Binaries\/Win64\/ShaderCompilerWorker.exe - make sure you built ShaderCompilerWorker” . One solution to this is to build the ShaderCompilerCommon project in your IDE, or you can go to *“UnrealEngine\\Engine\\Build\\BatchFiles” and open a terminal to then write Build.bat ShaderCompileWorker Development Win64 . Once the process is done, try launching the engine again. Of course, the above to get ShaderCompilerWorker going may or may not be what the developer wants, but that’s what I did to get the engine actually running. I also created a project to hopefully get into the whole project editor, but it crashed with [2026-11-14 20:22:51.226] [default] [error] UnrealEditorServer-<ENGINE>: accepting failed, reason: Invalid socket handle . If this happens, try reopening Unreal Engine and launching the project again, since that’s what I did and the issue didn’t happen again. That should be it. I ended up with 167 GB left on my external SSD for the ShaderCompilerWorker thing and RiderLink updating but might as well have the project open up and run. Credits Verrial for the engine updates and this project.","datePublished":"2026-11-15T02:15:13Z","headline":"Development Guide: Building and Running Unreal Engine for Project Aether","@context":"http:\/\/schema.org","interactionStatistic":{"userInteractionCount":1,"interactionType":"http:\/\/schema.org\/CommentAction","@type":"InteractionCounter"},"@id":"https:\/\/itch.io\/t\/7409300\/development-guide-building-and-running-unreal-engine-for-project-aether","author":{"url":"\/profile\/setnour6","name":"Setnour6","@type":"Person"},"@type":"DiscussionForumPosting"}</script>
+  <script
+    type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/verrial.itch.io\/projectaether","name":"Project Aether"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/verrial.itch.io\/projectaether\/community","name":"Community"}}],"@context":"http:\/\/schema.org"}</script>
+  <meta property="og:description"
+    content="This guide presents the instructions and is practically what I have done as of November 14, 2026. You are assumed to have Windows 11 while reading all of this. Prerequisites: Access to Epic Games’ Unr">
+  <meta name="description"
+    content="This guide presents the instructions and is practically what I have done as of November 14, 2026. You are assumed to have Windows 11 while reading all of this. Prerequisites: Access to Epic Games’ Unr">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FA5C5C">
+  <link rel="stylesheet" href="../main.css">
+  <style id="jam_theme" type="text/css">
+    :root {
+      --itchio_ui_bg: #2a2b2b
+    }
+
+    .page_widget,
+    .primary_header {
+      --itchio_editor_accent_bg: #A9562A;
+      --itchio_editor_accent_fg: #ffffff;
+      --itchio_link_color: #dfa56d;
+      --itchio_button_color: #A9562A;
+      --itchio_button_fg_color: #ffffff;
+      --itchio_button_shadow_color: #bf6c40
+    }
+  </style>
+  <script type="text/javascript">if (!window.location.hostname.match(/localhost/)) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', "G-36R7NPBMLS", { "user_id": "4370565" });
+      (function (d, t, s, m) {
+        s = d.createElement(t);
+        s.src = "https:\/\/www.googletagmanager.com\/gtag\/js?id=G-36R7NPBMLS";
+        s.async = 1;
+        m = d.getElementsByTagName(t)[0];
+        m.parentNode.insertBefore(s, m);
+      })(document, "script");
+    }</script>
+  <script type="text/javascript">window.itchio_translations_url = 'https://static.itch.io/translations';</script>
+  <script type="text/javascript" src="../lib/lib.min.js"></script>
+  <script type="text/javascript" src="../lib/bundle.min.js"></script>
+  <script type="text/javascript" src="../lib/react.min.js"></script>
+  <script type="text/javascript" src="../lib/community.min.js"></script>
+  <script type="text/javascript">I.current_user = { "id": 4370565 };</script>
+</head>
+
+<body class="locale_en wide_layout_widget winter_sale_active layout_widget dark_theme responsive flexible"
+  data-host="itch.io" data-page_name="community.topic_slug">
+  <div class="community_topic_page community_page_page page_widget base_widget" id="community_topic_289077"
+    tabindex="-1">
+    <script id="lib_prism_src"
+      data-inject="&lt;script type=&quot;text/javascript&quot; src=&quot;https://static.itch.io/lib/prism.js?1798453381&quot;&gt;&lt;/script&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://static.itch.io/lib/prism.css?1798453381&quot;/&gt;"></script>
+    <div class="column_outer">
+      <div class="content_frame">
+        <div class="community_topic_posts_widget base_widget" id="community_topic_posts_5679085">
+          <div data-topic_id="7409300" class="community_topic_header_widget tabbed_header_widget base_widget"
+            id="community_topic_header_1964366">
+            <div class="stat_header_widget">
+              <div class="text_container">
+                <h1>Development Guide: Building and Running Unreal Engine for Project Aether<span class="topic_flags">
+                  </span></h1>
+                <div class="topic_meta"><span class="topic_date">A topic by <a
+                      href="https://itch.io/profile/setnour6">Setnour6</a> created <abbr
+                      title="15 November 2026 @ 02:15 UTC"><span class="icon icon-stopwatch" aria-hidden="true"></span>
+                      Nov 15, 2026</abbr></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="padded">
+            <div class="community_post_list_widget base_widget" id="community_post_list_3854828">
+              <div id="post-17909258" class="community_post sidebar_avatar has_vote_column"
+                data-post="{&quot;user_id&quot;:4370565,&quot;id&quot;:17909258}">
+                <div class="post_anchor" id="first-post"></div>
+                <div class="post_anchor" id="last-post"></div>
+                <div class="post_grid">
+                  <a href="https://itch.io/profile/setnour6" class="avatar_container">
+                    <div class="post_avatar"
+                      style="background-image: url(https://img.itch.zone/aW1nLzEzNDk2MTc2LnBuZw==/100x100%23c/lfv%2FWu.png)">
+                    </div>
+                  </a>
+                  <div class="post_header"><span class="post_author"><a
+                        href="https://itch.io/profile/setnour6">Setnour6</a></span><span class="post_date"
+                      title="2026-11-15 02:15:13"><a
+                        href="https://itch.io/t/7409300/development-guide-building-and-running-unreal-engine-for-project-aether"></a></span> <span class="edit_message"></span> <span
+                      class="vote_counts"></span></div>
+                  <div class="post_content">
+                    <div class="post_body user_formatted" dir="auto">
+                      <p>This guide presents the instructions and is practically what I have done as of November 14,
+                        2026. You are assumed to have <strong>Windows 11</strong> while reading all of this.</p>
+                      <p>Prerequisites:</p>
+                      <ul>
+                        <li>Access to Epic Games’ UnrealEngine group on GitHub, in order to access the UnrealEngine
+                          repository and all forks of the repository (we will be using the fork).</li>
+                        <li>Git.</li>
+                        <li>IDE knowledge.</li>
+                        <li>a minimum of 625 GB of free storage space (for a SanDisk Ext. SSD user like myself). The
+                          more, the merrier.</li>
+                        <li>A powerful computer, and I mean a gaming computer to do all this with less wait times.</li>
+                        <li>A lot of patience.</li>
+                      </ul>
+                      <p>In here, you are assumed to know about the prerequisites and about GitHub in general.
+                        Instructions listed here are mainly considering Rider to be the IDE of choice.</p>
+                      <h3><strong>Building</strong></h3>
+                      <p>Step 1: clone the forked repository with the
+                        <code>-b native-spec --single-branch --depth 1</code> parameters included, where <code>-b</code>
+                        is the branch to target (or <code>--branch</code>), <code>--single-branch</code> is for only
+                        having that branch cloned locally, and <code>--depth</code> for how many commit histories you
+                        want (<code>--depth 1</code> for only the latest commit). You NEED to be on the native-spec
+                        branch, as that is where the fork gets updated on.</p>
+                      <p>Step 2: Get Ryder v2026.1 or later as the IDE is preferred by the developer.</p>
+                      <p>Step 3: run <code>Setup.bat</code> and let it do it’s work. If needed afterwards, delete
+                        <code>.idea</code> and/or <code>.vs</code> folders.</p>
+                      <p>Step 4: open <code>default.uprojectdirs</code>.
+                        About 2539 projects will be shown under the UnrealEngine solution, and 158 Projects in the
+                        Programs solution. There could be more or less projects for you.</p>
+                      <p>Step 5: Allow RiderLink to fully install and initialize, and then build UE5. The amount of time
+                        for building varies based on system specifications – but in my case, it can take about 2 hours
+                        and 20 minutes while the computer is plugged in.</p>
+                      <p>Step 6: Launch the engine.</p>
+                      <p>I started with 796 GB on my external SSD and ended up having 174 GB free after completion.</p>
+                      <h3><strong>Running</strong></h3>
+                      <p>This one is very easy. You just need to launch the Editor from your IDE.</p>
+                      <p>Upon launching the engine, you are most likely expected to wait for some shader compilations
+                        prompted during loading to compile (at least when I ran it). You may receive an error popup
+                        saying <em>“unable to launch ./UnrealEngine/Engine/Binaries/Win64/ShaderCompilerWorker.exe -
+                          make sure you built ShaderCompilerWorker”</em>. One solution to this is to build the
+                        <code>ShaderCompilerCommon</code> project in your IDE, or you can go to
+                        *“UnrealEngine\Engine\Build\BatchFiles” and open a terminal to then write
+                        <code>Build.bat ShaderCompileWorker Development Win64</code>. Once the process is done, try
+                        launching the engine again.</p>
+                      <p>Of course, the above to get ShaderCompilerWorker going may or may not be what the developer
+                        wants, but that’s what I did to get the engine actually running.</p>
+                      <p>I also created a project to hopefully get into the whole project editor, but it crashed with
+                        <code>[2026-11-14 20:22:51.226] [default] [error] UnrealEditorServer-&lt;ENGINE&gt;: accepting failed, reason: Invalid socket handle</code>.
+                        If this happens, try reopening Unreal Engine and launching the project again, since that’s what
+                        I did and the issue didn’t happen again.</p>
+                      <p><img
+                          src="./Development Guide_ Building and Running Unreal Engine for Project Aether - Project Aether community - itch.io_files/hhkgb5.png"
+                          alt="image.png" loading="lazy"></p>
+                      <p>That should be it. I ended up with 167 GB left on my external SSD for the ShaderCompilerWorker
+                        thing and RiderLink updating but might as well have the project open up and run.</p>
+                      <h3><strong>Credits</strong></h3>
+                      <ul>
+                        <li>Verrial for the engine updates and this project.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <script type="text/template"
+                id="vote_counts_tpl"><% if (up_score > 0) { %><span class="upvotes">(+{{up_score}})</span><% } %><% if (down_score > 0) { %><span class="downvotes">(-{{down_score}})</span><% } %></script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="primary">
+      <div class="social"><a href="https://twitter.com/itchio"><svg style="vertical-align: -0.0625em" width="1em"
+            version="1.1" class="svgicon icon_twitter" aria-hidden="" viewBox="0 0 16 16" role="img" height="1em"
+            aria-label="Twitter">
+            <path fill="currentColor"
+              d="M9.332 6.925 14.544 1h-1.235L8.783 6.145 5.17 1H1l5.466 7.78L1 14.993h1.235l4.78-5.433 3.816 5.433H15L9.332 6.925ZM7.64 8.848l-.554-.775L2.68 1.91h1.897l3.556 4.975.554.775 4.622 6.466h-1.897L7.64 8.848Z">
+            </path>
+          </svg><span class="screenreader_only">itch.io on Twitter</span></a><a
+          href="https://www.facebook.com/itchiogames"><svg fill="currentColor" style="vertical-align: -0.0625em"
+            width="1em" class="svgicon icon_facebook" version="1.1" aria-hidden="" role="img" height="1em"
+            viewBox="0 0 1024 1024">
+            <path
+              d="M853.35 0h-682.702c-94.25 0-170.648 76.42-170.648 170.686v682.63c0 94.266 76.398 170.684 170.648 170.684h341.352v-448h-128v-128h128v-96c0-88.366 71.634-160 160-160h160v128h-160c-17.674 0-32 14.328-32 32v96h176l-32 128h-144v448h213.35c94.25 0 170.65-76.418 170.65-170.684v-682.63c0-94.266-76.4-170.686-170.65-170.686z">
+            </path>
+          </svg><span class="screenreader_only">itch.io on Facebook</span></a></div><a
+        href="https://itch.io/docs/general/about">About</a><a href="https://itch.io/docs/general/faq">FAQ</a><a
+        href="https://itch.io/blog">Blog</a><a href="https://itch.io/support">Contact us</a>
+    </div>
+    <div class="secondary"><span class="copyright">Copyright © 2026 itch corp</span><span class="spacer"> · </span><a
+        href="https://itch.io/directory">Directory</a><span class="spacer"> · </span><a rel="nofollow"
+        href="https://itch.io/docs/legal/terms">Terms</a><span class="spacer"> · </span><a rel="nofollow"
+        href="https://itch.io/docs/legal/privacy-policy">Privacy</a><span class="spacer"> · </span><a rel="nofollow"
+        href="https://itch.io/docs/legal/cookie-policy">Cookies</a></div>
+  </div>
+  <script type="text/template"
+    id="loading_lightbox_tpl"><div class="lightbox loading_lightbox" aria-live="polite"><div class="loader_outer"><div class="loader_label">Loading</div><div class="loader_bar"><div class="loader_bar_slider"></div></div></div></div></script>
+  <script type="text/javascript">init_GameCommunityHeader('#game_community_header_5033317', null); new I.CommunityTopicHeader('#community_topic_header_1964366', { "moderation": { "urls": { "delete_topic": "\/topic\/:topic_id\/delete", "stick_topic": "\/topic\/:topic_id\/stick", "archive_topic": "\/topic\/:topic_id\/archive", "lock_topic": "\/topic\/:topic_id\/lock" } } }); init_FormsMarkdownInput('#forms_markdown_input_8240709', { "placeholder": "Required", "class": "body_input", "required": true, "name": "post[body]", "autofocus": false }); init_CommunityPostForm('#community_post_form_2993477', {}); new I.CommunityViewTopic('#community_topic_posts_5679085', { "report_url": "\/post\/:post_id\/report" }); init_Header('#header_1412095', { "autocomplete_props": { "search_url": "\/search", "i18n": { "search_placeholder": "Search for games, jams, tags or creators", "search": "Search" }, "ca_source": 25, "ca_types": { "featured_tag": 7, "jam": 4, "game": 1, "bundle": 6, "browse_facet": 8 }, "autocomplete_url": "\/autocomplete" } });
+    I.setup_page();</script>
+</body>
+
+</html>

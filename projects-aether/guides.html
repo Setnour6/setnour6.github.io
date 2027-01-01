@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Aether Guides — Setnour6</title>
+    <meta name="description" content="In-house guides for Project Aether: Easter Egg guides for players and an Unreal Engine build/run guide for developers.">
+    <link rel="icon" type="image/png" href="../media/setnour6-favicon.png">
+    <link rel="stylesheet" href="guides.css">
+</head>
+<body>
+    <button class="g-hamburger" aria-label="Toggle navigation">☰ Menu</button>
+
+    <div class="g-layout">
+        <aside class="g-sidebar">
+            <h1>Project Aether Guides</h1>
+            <p class="g-sub">In-house guide posts compiled from the Project Aether community (for now, mostly from yours truly).</p>
+            <ul class="g-toc">
+                <li class="g-toc-group">Overview</li>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#install">Installation</a></li>
+                <li class="g-toc-group">Easter Eggs</li>
+                <li><a href="#nacht">Nacht Der Untoten</a></li>
+                <li><a href="#shi">Shi No Numa</a></li>
+                <li><a href="#triple">Multi-Map Triple Tap</a></li>
+                <li class="g-toc-group">Developers</li>
+                <li><a href="#dev">UE5 Build &amp; Run</a></li>
+            </ul>
+            <p style="margin-top:24px;"><a class="g-back" href="../index.html">← Back to home</a></p>
+        </aside>
+
+        <main class="g-main">
+            <div class="g-spoiler-banner" style="color: rgb(100, 200, 100); background-color: rgba(0, 255, 0, 0.1); border-color: green;">Your opinion on this site appearance is needed, vote here: <a>https://www.poll-maker.com/p/fk2mpTllBK</a></div>
+            <h1 id="intro">Introduction</h1>
+            <p>The guides provided are compiled from the Project Aether community posts on itch.io. They are split into three groups: installation guides, player-facing easter egg guides, and a developer-facing unreal engine build/run guide.</p>
+            <p>All Easter Egg content contains spoilers. Each guide is collapsed by default — click "Show spoilers" to reveal.</p>
+            <h1 id="install">Installation</h1>
+            <div class="g-card">
+                <h3>Windows</h3>
+                <ul>
+                    <li>The only native build. Download the Windows build via the Aether Launcher from GitHub releases. Official download at <a href="https://github.com/Verrial1/Aether-Launcher-Releases/releases" style="color:var(--g-accent);">https://github.com/Verrial1/Aether-Launcher-Releases/releases</a>.
+                        Packed contents are found directly at <a href="https://github.com/Verrial1/Project-Aether/releases" style="color:var(--g-accent);">https://github.com/Verrial1/Project-Aether/releases</a></li>
+                    <li>For pre-alpha builds: install the itch.io build from the archives (<a href="https://archive.org/details/projectaether-b60-ib211" style="color:var(--g-accent);">https://archive.org/details/projectaether-b60-ib211</a>). Unzip and run <code>ProjectAether.exe</code></li>
+                </ul>
+                <h3>Linux</h3>
+                <ul>
+                    <li>Use <strong>Proton</strong> (or Proton-GE) via Steam, or run the Windows EXE directly with <strong>Wine</strong>.</li>
+                    <li>Official Linux support confirmed in dev-logs (<a href="https://itch.io/t/6658414/guide-for-running-the-game-on-linux" style="color:var(--g-accent);">Guide for running the game on Linux</a>).</li>
+                </ul>
+                <h3>macOS</h3>
+                <ul>
+                    <li>Run the Windows build through <strong>Whisky</strong> — a Wine-based emulator/wrapper for macOS. Install Whisky, then open the Windows <code>ProjectAether.exe</code> with it.</li>
+                </ul>
+                <h3>Android</h3>
+                <ul>
+                    <li>Run via <strong>GameHub</strong> (<a href="https://gamehub.xiaoji.com/" style="color:var(--g-accent);">gamehub.xiaoji.com</a>): install the game on a Windows PC first, copy the entire installed folder (including <code>ProjectAether.exe</code> and all sibling data files), then import that folder into GameHub's PC Games section. GameHub runs it through its Proton-based emulator.</li>
+                    <li>Alternative: <strong>GameNative</strong> (<a href="https://gamenative.app/" style="color:var(--g-accent);">gamenative.app</a>) can run PC games locally on Android.</li>
+                </ul>
+                <h3>iOS</h3>
+                <ul>
+                    <li>Run via <strong>Madeira</strong> (<a href="https://github.com/willfaust/Madeira" style="color:var(--g-accent);">willfaust/Madeira</a>) — Recommended <strong>v0.3.19</strong> or newer (<a href="https://github.com/willfaust/Madeira/releases/tag/v0.3.19" style="color:var(--g-accent);">v0.3.19 release</a>). Side-load the <code>.ipa</code> with AltStore/SideStore; requires a free Apple ID (7-day signature).</li>
+                    <li>When using the launcher, download the c++ redists from Madeira, enable JIT and Memory+ on Madeira, then do the following:
+                        <ol>1. Create a new folder called "AetherLauncher" in Madeira's <code>wine/drive_c/External</code> folder path.</ol>
+                        <ol>2. Download the aether launcher executable and move it to the "AetherLauncher" folder.</ol>
+                        <ol>3. Run the aether launcher executable and follow the on-screen instructions.</ol>
+                        <ol>4. If you get a missing or mismatched/outdated c++ redistributable popup, press "yes" to the prompt.</ol>
+                        <ol>5. If the game crashes, let Madeira do the fix by prompting you to download the up-to-date C++ redistributable.</ol>
+                        <ol>6. Relaunch the executable. If prompted to swipe Madeira away, do that first.</ol>
+                        <ol>7. The launcher should prompt you to press play.</ol>
+                        <ol>8. Once you enter the game, immediately change the graphics settings. This helps greatly with performance and preventing device overheating.</ol>
+                    </li>
+                </ul>
+            </div>
+            <h2 id="nacht">Nacht Der Untoten — Perkaholic &amp; Pack-A-Punch</h2>
+            <p style="font-size:12px;color:var(--g-muted);margin:-8px 0 12px;"><a href="ee nacht/Easter Egg Guide_ Nacht Der Untoten Pack-A-Punch and Perkaholic - Project Aether community - itch.io.html" style="color:var(--g-accent);">View local archive →</a> · <a href="https://web.archive.org/web/20261230020443mp_/https://itch.io/t/6910776/easter-egg-guide-nacht-der-untoten-pack-a-punch-and-perkaholic" style="color:var(--g-accent);">View internet archive source →</a></p>
+            <div class="g-card">
+                <p class="g-meta">Applies to Build 60 (tested on Itch Build 204).</p>
+                <div class="g-spoiler-banner">CONTAINS SPOILERS. Don't read if you want the thrill of completing it yourself.</div>
+                <button class="g-spoiler-toggle" data-target="nacht-spoilers">Show spoilers</button>
+                <div id="nacht-spoilers" class="g-spoiler-content">
+                    <h3>Perkaholic</h3>
+                    <ol>
+                        <li>Find a brick in the starting room, in a wall crevice near a crate with a bucket.</li>
+                        <li>Shoot the brick. A "Hello!" text appears.</li>
+                        <li>Interact (E) with the text when the long "according to all laws of aviation" popup shows. One of three random audios plays. You receive Perkaholic.</li>
+                    </ol>
+                    <h3>Pack-A-Punch</h3>
+                    <ol>
+                        <li>Open the door to the mystery box room.</li>
+                        <li>At the shelf near the stairs, interact with four items in this order: helmet → lamp → bucket → box.</li>
+                        <li>Collect the Project Aether tape from the box that opened. Pack-A-Punch becomes available in spawn.</li>
+                    </ol>
+                    <h3>[Incomplete] Music or Directive Easter Egg</h3>
+                    <ol>
+                        <li>Find batteries: starting room (floor 1) on the left atop a crate with bucket; upstairs (floor 2) opposite the Bowie Knife/grenades crate.</li>
+                    </ol>
+                    <p><img src="ee nacht/Easter Egg Guide_ Nacht Der Untoten Pack-A-Punch and Perkaholic - Project Aether community - itch.io_files/rzzb8S.png" alt="Nacht battery locations" style="max-width:100%;border-radius:6px;margin:8px 0;"></p>
+                    <p style="font-size:12px;color:var(--g-muted);margin:-4px 0 12px;font-style:italic;">Nacht battery locations (using the WAW nacht top-down view as reference).</p>
+                    <ol>
+                        <li>Interact with the radio near the middle of the "Help!"/Mystery Box room.</li>
+                        <li>Further steps are not yet known. No audio played on Build 60.</li>
+                    </ol>
+                    <h3>[Incomplete] Dog Tags Easter Egg</h3>
+                    <ol>
+                        <li>Take the dog tag from a dead soldier upstairs (floor 2), right of the Trench Gun wallbuy wall, left of the barricaded window.</li>
+                        <li>Refer to the Pack-A-Punch steps and position your crosshair/self to obtain another dog tag.</li>
+                        <li>Further steps are not yet known.</li>
+                    </ol>
+                    <p class="g-credits">Credits: everyone who solved it before this guide was written.</p>
+                </div>
+            </div>
+
+            <h2 id="shi">Shi No Numa — Pack-A-Punch &amp; Perkaholic</h2>
+            <p style="font-size:12px;color:var(--g-muted);margin:-8px 0 12px;"><a href="ee shi no numa/Easter Egg Guide_ Shi No Numa Pack-A-Punch and Perkaholic - Project Aether community - itch.io.htm" style="color:var(--g-accent);">View local archive →</a> · <a href="https://web.archive.org/web/20261227171209/https://itch.io/t/6887358/easter-egg-guide-shi-no-numa-pack-a-punch-and-perkaholic" style="color:var(--g-accent);">View internet archive source →</a></p>
+            <div class="g-card">
+                <p class="g-meta">Applies to Build 60 (tested on Itch Build 204).</p>
+                <div class="g-spoiler-banner">CONTAINS SPOILERS. Don't read if you want the thrill of completing it yourself.</div>
+                <button class="g-spoiler-toggle" data-target="shi-spoilers">Show spoilers</button>
+                <div id="shi-spoilers" class="g-spoiler-content">
+                    <ol>
+                        <li>Find all nine pages at these locations (using the WAW loading screen as reference):
+                            <ul>
+                                <li>Central Hut starting room (floor 2): on the post near the boxes before the Gewehr wallbuy.</li>
+                                <li>Central Hut floor 1: leftmost corner adjacent to the rusty toolkit before the storage door.</li>
+                                <li>Storage Hut (outdoors): lamp post near the tree closest to the large meteor.</li>
+                                <li>Storage Hut (indoors): leftmost, opposite side of the wall from the Type 100 wallbuy.</li>
+                                <li>Doctor's Quarters: tree closest to the zipline ramp, opposite PHD Flopper.</li>
+                                <li>Fishing Hut: rightmost on a tree near a lamp post, closest to the fences before the hut.</li>
+                                <li>Fishing Hut: lamp post near the sign before the stairs leading to the hut.</li>
+                                <li>Comm Room: rightmost in the micro-structure.</li>
+                                <li>Comm Room: leftmost from the perk machine on the makeshift wall.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p><img src="ee shi no numa/Easter Egg Guide_ Shi No Numa Pack-A-Punch and Perkaholic - Project Aether community - itch.io_files/pPYB+4.png" alt="Shi No Numa page locations" style="max-width:100%;border-radius:6px;margin:8px 0;"></p>
+                    <p style="font-size:12px;color:var(--g-muted);margin:-4px 0 12px;font-style:italic;">Shi No Numa page locations (using the WAW loading screen as reference).</p>
+                    <ol>
+                        <li>After collecting all pages, a picture flashes briefly (jumpscare) — an entity has spawned, and Pack-A-Punch spawns in the starting room.</li>
+                        <li>Shoot the entity. It moves as fast as a Verrukt sprinter, has high health, and one-shots you.</li>
+                        <li>After it dies, you receive Perkaholic.</li>
+                    </ol>
+                    <p class="g-credits">Credits: SpizOGX (video guide), Verrial (correction on entity reward).</p>
+                </div>
+            </div>
+
+            <h2 id="triple">Multi-Map — Triple Tap</h2>
+            <p style="font-size:12px;color:var(--g-muted);margin:-8px 0 12px;"><a href="multi-map ee triple tap/Multi-Map Easter Egg Guide_ Triple Tap - Project Aether community - itch.io.htm" style="color:var(--g-accent);">View local archive →</a> · <a href="https://web.archive.org/web/20261227170951/https://itch.io/t/7026590/multi-map-easter-egg-guide-triple-tap" style="color:var(--g-accent);">View internet archive source →</a></p>
+            <div class="g-card">
+                <p class="g-meta">Applies to Build 60 (tested on Itch Build 204). The map must have the Double Tap Root Beer Perk Machine.</p>
+                <div class="g-spoiler-banner" style="color: rgb(200, 100, 100); background-color: rgb(255, 0, 0, 0.1);">Does NOT currently work on launcher builds</div>
+                <div class="g-spoiler-banner">CONTAINS SPOILERS. Don't read if you want the thrill of completing it yourself.</div>
+                <button class="g-spoiler-toggle" data-target="triple-spoilers">Show spoilers</button>
+                <div id="triple-spoilers" class="g-spoiler-content">
+                    <h3>Prerequisites</h3>
+                    <ul>
+                        <li>A weapon that fires bullets (strictly bullets).</li>
+                        <li>2 or fewer bullets in the current weapon's magazine.</li>
+                        <li>Avoid buying the perk beforehand. You can still complete the easter egg, but you won't get the effect. (Found during testing on Der Riese and the Test Map.)</li>
+                    </ul>
+                    <h3>Steps</h3>
+                    <ol>
+                        <li>Find the Double Tap Perk Machine.</li>
+                        <li>Shoot the soda cap (the jagged circle) while sliding.</li>
+                    </ol>
+                    <h3>Result</h3>
+                    <ul>
+                        <li>The perk machine texture changes and a loud sound plays.</li>
+                        <li>The perk icon is purple instead of gold.</li>
+                        <li>Costs only 21 points and grants Max Ammo.</li>
+                    </ul>
+                    <p>If you bought the perk before the easter egg, go down with Quick Revive, then buy the perk again to get the Triple Tap effect and purple icon.</p>
+                    <p class="g-credits">Credits: everyone who solved it before this guide was written; Runback12 for publicly revealing the steps.</p>
+                </div>
+            </div>
+            <h1 id="dev">Developers</h1>
+            <h2 id="dev-guide">UE5 Build and Run — Building &amp; Running Unreal Engine for Project Aether</h2>
+            <p style="font-size:12px;color:var(--g-muted);margin:-8px 0 12px;"><a href="dev guide build and run ue5/Development Guide_ Building and Running Unreal Engine for Project Aether - Project Aether community - itch.io.htm" style="color:var(--g-accent);">View local archive →</a> · <a href="https://web.archive.org/web/20261230020642/https://itch.io/t/7409300/development-guide-building-and-running-unreal-engine-for-project-aether" style="color:var(--g-accent);">View internet archive source →</a></p>
+            <div class="g-card">
+                <p class="g-meta">Assumes Windows 11. <span style="color: rgb(200, 100, 100);">Tested as of November 14, 2026.</span></p>
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Access to Epic Games' UnrealEngine group on GitHub (to access the repository and forks).</li>
+                    <li>Git.</li>
+                    <li>IDE knowledge.</li>
+                    <li>At least 625 GB of free storage (more is better).</li>
+                    <li>A powerful (gaming) computer to reduce wait times.</li>
+                    <li>Patience.</li>
+                </ul>
+                <p>Instructions here assume Rider as the IDE of choice.</p>
+                <h3>Building</h3>
+                <ol>
+                    <li>Clone the forked repository with <code>-b native-spec --single-branch --depth 1</code>. You must be on the native-spec branch.</li>
+                    <li>Get Rider v2026.1 or later.</li>
+                    <li>Run <code>Setup.bat</code>. Delete <code>.idea</code> and/or <code>.vs</code> folders if needed afterwards.</li>
+                    <li>Open <code>default.uprojectdirs</code>. About 2539 projects show under the UnrealEngine solution, 158 under Programs (numbers may vary).</li>
+                    <li>Let RiderLink fully install and initialize, then build UE5. Build time varies by specs; ~2 hours 20 minutes while plugged in in one case.</li>
+                    <li>Launch the engine. One case started with 796 GB and ended with 174 GB free after completion.</li>
+                </ol>
+                <h3>Running</h3>
+                <ol>
+                    <li>Launch the Editor from your IDE.</li>
+                    <li>Expect shader compilations during loading.</li>
+                    <li>If you see "unable to launch ./UnrealEngine/Engine/Binaries/Win64/ShaderCompilerWorker.exe — make sure you built ShaderCompilerWorker": build the ShaderCompilerCommon project in your IDE, or run <code>Build.bat ShaderCompileWorker Development Win64</code> from <code>UnrealEngine\Engine\Build\BatchFiles</code> in a terminal. Then launch again.</li>
+                    <li>If you hit "Invalid socket handle" when opening a project: reopen Unreal Engine and launch the project again.</li>
+                    <li>One case ended with 167 GB free after ShaderCompilerWorker and RiderLink updates.</li>
+                </ol>
+                <p><img src="dev guide build and run ue5/Development Guide_ Building and Running Unreal Engine for Project Aether - Project Aether community - itch.io_files/hhkgb5.png" alt="UE5 project editor" style="max-width:100%;border-radius:6px;margin:8px 0;"></p>
+                <p style="font-size:12px;color:var(--g-muted);margin:-4px 0 12px;font-style:italic;">UE5 project editor running after build.</p>
+                <p class="g-credits">Credits: Verrial for the engine updates and this project.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="guides.js"></script>
+</body>
+</html>

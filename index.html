@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index-style.css">
     <title>Setnour6's Page</title>
+    <meta name="description" content="Setnour6's personal site: projects, music, and social links.">
+    <meta property="og:title" content="Setnour6's Page">
+    <meta property="og:description" content="Setnour6's personal site: projects, music, and social links.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://setnour6.github.io/">
+    <meta property="og:image" content="https://setnour6.github.io/media/setnour6-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Setnour6's Page">
+    <meta name="twitter:description" content="Setnour6's personal site: projects, music, and social links.">
+    <meta name="twitter:image" content="https://setnour6.github.io/media/setnour6-logo.png">
+    <link rel="icon" type="image/png" href="media/setnour6-favicon.png">
+    <link rel="stylesheet" href="index-style.css">
     <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
         <defs>
             <filter id="goo">
@@ -31,57 +42,94 @@
         <img src="./media/setnour6-logo.png" alt="Setnour6" class="logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <h1 class="logo-text">Setnour6</h1>
     </div>
-    <div id="hamburger" class="hamburger rainbow-border">
+    <button id="center-btn" class="center-btn" aria-label="A Brief Return"><span class="center-btn-text">A Brief Return</span></button>
+    <div id="center-backdrop" class="aether-backdrop"></div>
+    <div id="center-modal" class="center-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="center-popup-title">
+        <div class="center-popup-title" id="center-popup-title">A Brief Return</div>
+        <div class="center-popup-body">
+            <p>I have been away from everyone for a very long time.</p>
+            <p>It was worrying for the Pill Pack Hide and Seek community, where this fellow developer of the popular gamemode has been gone, abandoning Discord and much of social media. A lot of personal commitments and real life works needed to be focused on, and a lot of financial business needed to be taken care of. No matter my generosity, I was at risk of being in a worse position, and even today is where I still am.</p>
+            <p>The same had to be done with the Everglow community for the purpose of post-secondary education being a top priority, to graduate and find employment. Of course, the job market and multiple terrible news happening all at once is another problem that stresses me out about being online all the time (i.e. the Epstein Files).</p>
+            <p>My brief return is with the Project Aether community, as I had found it and it reignited my interest in playing Call of Duty Zombies. Coincidentally, I was considering studying Unreal Engine much to spite that one Unity game engine controversy, and Godot also having their share of internal people issues at the time. I also got back on Steam just for a little bit to enjoy the release of Everglow v0.9.0, which you can go check out.</p>
+            <p>I hope that I can make amends in some way, but I doubt that it can happen when I will be going into post-secondary education again to pursue a different field and relieve my debts. After all, how can I support the digital community in anything when I cannot support myself?</p>
+            <p>~ Setnour6</p>
+        </div>
+        <button class="aether-close" id="center-btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="hamburger" class="hamburger rainbow-border" aria-label="Open navigation menu" role="button" tabindex="0" title="Open menu">
         <span></span>
         <span></span>
         <span></span>
     </div>
-    <div id="sidebar" class="sidebar">
+    <div id="sidebar" class="sidebar" role="navigation" aria-label="Sidebar menu" tabindex="-1">
         <section>
             <h3>Projects</h3>
-            <a href="projects-pillpack/main.html">
-                <img src="media/garrys-mod.svg" alt="GMod" class="icon"> Pill Pack Hide and Seek
+            <div class="rainbow-border-evg">
+            <a href="https://everglowmod.com" title="Everglow Mod" tabindex="0">
+                <img src="media/tmodloader.png" alt="Terraria Mod Loader" class="icon"> <img src="media/everglow.png" alt="Everglow" class="icon"> Everglow <span class="proj-badge" style="background-color: #0300cca1; color: #17ccec;">UPD</span> <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
+            </a>
+            </div>
+            <a href="projects-pillpack/main.html" title="Pill Pack Hide and Seek" tabindex="0">
+                <img src="media/garrys-mod.svg" alt="GMod" class="icon"> <img src="/projects-pillpack/media/pphns-logo.png" alt="Everglow" class="icon">  Pill Pack Hide and Seek
+            </a>
+            <a href="#" id="aether-link" title="Project Aether" tabindex="0">
+                <img src="media/project-aether-logo.png" alt="Project Aether" class="icon"> Project Aether <span class="proj-badge">NEW</span>&nbsp;<img src="media/multi-option-connected.svg" alt="Opens an Optional Panel" class="icon">
             </a>
         </section>
 
         <section>
             <h3>Social Media</h3>
-            <a href="https://github.com/Setnour6">
-                <img src="media/github2.svg" alt="GitHub" class="icon"> GitHub
+            <a href="https://github.com/Setnour6" title="GitHub" tabindex="0">
+                <img src="media/github2.svg" alt="GitHub" class="icon"> GitHub <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://www.youtube.com/setnour6">
-                <img src="media/youtube.svg" alt="YouTube" class="icon"> YouTube
+            <a href="https://www.youtube.com/setnour6" title="YouTube" tabindex="0">
+                <img src="media/youtube.svg" alt="YouTube" class="icon"> YouTube <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
+                <span style="font-size: 12px; color: #3aaa3d; margin-top: 0px; margin-bottom: 0px;">Primary Contact</span>
             </a>
-            <a href="https://open.spotify.com/artist/11NVbkRA1o8RmPxASj8XHm?si=qPMSkAmQR5SIdNzYcz5tOg">
-                <img src="media/spotify.svg" alt="Spotify" class="icon"> Spotify
+            <a href="https://open.spotify.com/artist/11NVbkRA1o8RmPxASj8XHm?si=qPMSkAmQR5SIdNzYcz5tOg" title="Spotify" tabindex="0">
+                <img src="media/spotify.svg" alt="Spotify" class="icon"> Spotify <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://setnour6.bandcamp.com/">
-                <img src="media/bandcamp.svg" alt="Bandcamp" class="icon"> Bandcamp
+            <a href="https://setnour6.bandcamp.com/" title="Bandcamp" tabindex="0">
+                <img src="media/bandcamp.svg" alt="Bandcamp" class="icon"> Bandcamp <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://soundcloud.com/setnour6">
-                <img src="media/soundcloud.svg" alt="Soundcloud" class="icon"> Soundcloud
+            <a href="https://soundcloud.com/setnour6" title="Soundcloud" tabindex="0">
+                <img src="media/soundcloud.svg" alt="Soundcloud" class="icon"> Soundcloud <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://genius.com/artists/Setnour6">
-                <img src="media/genius.svg" alt="Genius" class="icon"> Genius
+            <a href="https://genius.com/artists/Setnour6" title="Genius" tabindex="0">
+                <img src="media/genius.svg" alt="Genius" class="icon"> Genius <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://steamcommunity.com/id/setnour6/">
-                <img src="media/steam.svg" alt="Steam" class="icon"> Steam
+            <a href="https://steamcommunity.com/id/setnour6/" title="Steam" tabindex="0">
+                <img src="media/steam.svg" alt="Steam" class="icon"> Steam <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://www.instagram.com/this_is_setnour6/?hl=en">
-                <img src="media/instagram.svg" alt="Instagram" class="icon"> Instagram
+            <a href="https://www.instagram.com/this_is_setnour6/?hl=en" title="Instagram" tabindex="0">
+                <img src="media/instagram.svg" alt="Instagram" class="icon"> Instagram <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
             </a>
-            <a href="https://ko-fi.com/setnour6">
-                <img src="media/kofi.svg" alt="Kofi" class="icon"> Ko-Fi
+            <a href="https://www.deviantart.com/setnour6/gallery/all" title="DeviantArt" tabindex="0">
+                <img src="media/deviant-art.svg" alt="DeviantArt" class="icon"> DeviantArt <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
+            </a>
+            <span style="color: #e9ec17; margin-top: 0px; margin-bottom: 0px;">All other social media accounts are defunct or fake</span>
+        </section>
+        <section>
+            <h3>Fund/Donate</h3>
+            <a href="https://ko-fi.com/setnour6" title="Ko-Fi" tabindex="0">
+                <img src="media/kofi.svg" alt="Kofi" class="icon"> Ko-Fi <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
+                <span style="font-size: 12px; color: #3aaa3d; margin-top: 0px; margin-bottom: 0px;">Recommended</span>
+            </a>
+            
+            <a href="https://paypal.me/setnour" title="Paypal" tabindex="0">
+                <img src="media/paypal.svg" alt="Paypal" class="icon"> PayPal <img src="media/external-link.svg" alt="Opens an External URL" class="icon">
+                <span style="font-size: 12px; color: #aaa; margin-top: 0px; margin-bottom: 0px;">Direct</span>
             </a>
         </section>
+            <span style="margin-top: 0px; margin-bottom: 0px;"> <br> </span>
     </div>
-    <div id="settings-btn" class="settings rainbow-border">
+    <div id="settings-btn" class="settings" aria-label="Open settings" role="button" tabindex="0" title="Settings">
         <img src="media/settings.svg" alt="Settings Icon" />
     </div>
-    <div id="settings-panel" class="settings-sidebar">
+    <div id="settings-panel" class="settings-sidebar" role="region" aria-label="Settings panel" tabindex="-1">
         <section>
             <h3>Background Effect</h3>
-            <select id="bg-effect-select">
+            <select id="bg-effect-select" aria-label="Background effect">
                 <option value="default">Smooth (Default)</option>
                 <option value="strong">Strong</option>
                 <option value="off">Off</option>
@@ -90,34 +138,140 @@
         <section>
             <h3>Music Volume</h3>
             <div class="volume-container">
-                <input type="range" id="volume-control" min="0" max="1" step="0.01" value="0.5">
+                <input type="range" id="volume-control" min="0" max="1" step="0.01" value="1" aria-label="Music volume" tabindex="0">
                 <div class="volume-display"></div>
             </div>
         </section>
         <section>
             <h3>Focus Mode</h3>
-            <button id="focus-mode-btn" class="clear-btn">Enter Focus Mode</button>
+            <button id="focus-mode-btn" class="clear-btn" aria-label="Toggle focus mode" tabindex="0" title="Toggle focus mode">Enter Focus Mode</button>
             <p style="font-size: 12px; color: #aaa; margin-top: 5px;">Press Ctrl+Alt+F to toggle</p>
         </section>
         <section>
+            <h3>Colors</h3>
+            <div class="color-row">
+                <label for="bg-color">Background</label>
+                <input type="color" id="bg-color" value="#121212">
+            </div>
+            <div class="color-row">
+                <label for="bubble-color">Bubbles</label>
+                <input type="color" id="bubble-color" value="#3232fa">
+            </div>
+            <button id="apply-bg-color" class="clear-btn" type="button">Apply Background</button>
+        </section>
+        <section>
             <h3>Data</h3>
-            <button id="clear-cache" class="clear-btn">Clear Index Storage</button>
+            <button id="clear-cache" class="clear-btn" aria-label="Clear index storage" tabindex="0" title="Clear local storage">Clear Index Storage</button>
+            <p style="font-size: 12px; color: #a74747; margin-top: 5px;">Reloads the page</p>
         </section>
     </div>
-    <div id="music-btn" class="music-btn">
+    <button id="mp-show" class="mp-show-btn" title="Show player" aria-label="Show player" style="display:none">
+        <img src="media/down-arrow.svg" alt="Show" class="mp-arrow mp-arrow-up">
+    </button>
+    <div id="music-btn" class="music-btn" aria-label="Music controls" role="button" tabindex="0" title="Music controls">
         <img src="media/music.svg" alt="Music Icon" />
         <div class="music-slash"></div>
     </div>
-    <audio id="bg-music" preload="auto" loop>
+    <audio id="bg-music" preload="auto" loop playsinline webkit-playsinline>
         <source src="media/Setnour6 - Within the Giant Cocoon (身陷巨茧) [Illusion Version].wav" type="audio/ogg">
     </audio>
 
+    <div id="volume-popup" class="volume-popup" aria-live="polite"></div>
+
+    <div id="music-player" class="music-player" style="display:none" role="region" aria-label="Music player">
+        <div class="music-player-row">
+            <span id="mp-title" class="mp-title">Setnour6 - Within the Giant Cocoon (身陷巨茧) [Illusion Version]</span>
+            <button id="mp-hide" class="mp-btn mp-hide" title="Hide player" aria-label="Hide player">
+                <img src="media/down-arrow.svg" alt="Hide" class="mp-arrow">
+            </button>
+        </div>
+        <div class="music-player-row">
+            <button id="mp-prev" class="mp-btn" title="Previous" aria-label="Previous track">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6l-8.5 6L20 18V6z"/></svg>
+            </button>
+            <button id="mp-back" class="mp-btn" title="Back 10s" aria-label="Back 10 seconds">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6l-7 6 7 6V6zM11 6l-7 6 7 6V6z"/></svg>
+            </button>
+            <button id="mp-play" class="mp-btn mp-play" title="Play/Pause" aria-label="Play or pause">
+                <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="mp-fwd" class="mp-btn" title="Forward 10s" aria-label="Forward 10 seconds">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6l7 6-7 6V6zm9 0l7 6-7 6V6z"/></svg>
+            </button>
+            <button id="mp-next" class="mp-btn" title="Next" aria-label="Next track">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z"/></svg>
+            </button>
+        </div>
+        <div class="music-player-row">
+            <span id="mp-time" class="mp-time">0:00</span>
+            <div class="mp-seek-wrap">
+                <input type="range" id="mp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+                <div class="mp-seek-fill"></div>
+            </div>
+            <span id="mp-dur" class="mp-time">0:00</span>
+        </div>
+    </div>
+
+    <div id="tooltip" class="custom-tooltip" role="tooltip" style="display:none"></div>
+
+    <div id="music-restore-modal" class="music-restore-popup" style="display:none" role="dialog" aria-modal="true" aria-labelledby="music-restore-title">
+        <div class="music-restore-content">
+            <div class="music-restore-title" id="music-restore-title">Resume music?</div>
+            <div class="music-restore-msg">
+                Resume from <span id="music-restore-time"></span>?
+            </div>
+            <div class="music-restore-actions">
+                <button id="music-restore-yes" class="clear-btn">Yes</button>
+                <button id="music-restore-no" class="clear-btn">No</button>
+            </div>
+        </div>
+    </div>
+
     <div id="overlay" class="overlay"></div>
 
-    <div id="exit-focus-btn">
+    <div id="aether-backdrop" class="aether-backdrop"></div>
+    <div id="aether-modal" class="aether-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="aether-title">
+        <div class="aether-title" id="aether-title">Project Aether</div>
+        <div class="aether-subtitle">Which location do you seek?</div>
+        <div class="aether-flow">
+            <div class="aether-node aether-node-launcher">
+                <a href="https://github.com/Verrial1/aether-launcher-releases" class="aether-card aether-card-launcher" title="Project Aether Launcher">
+                    <span class="aether-card-title">Aether Launcher</span>
+                    <span class="aether-card-desc">Download the launcher</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="https://archive.org/details/projectaether-b60-ib211" class="aether-card aether-card-archive" title="Project Aether itch.io Archive: Build 60, Itch Build 211">
+                    <span class="aether-card-title">itch.io Archive</span>
+                    <span class="aether-card-build b60-ib211">Build 60, Itch Build 211</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="https://archive.org/details/projectaether-b60-ib210" class="aether-card aether-card-archive" title="Project Aether itch.io Archive: Build 60, Itch Build 210">
+                    <span class="aether-card-title">itch.io Archive</span>
+                    <span class="aether-card-build b60-ib210">Build 60, Itch Build 210</span>
+                </a>
+            </div>
+            <div class="aether-connector"></div>
+            <div class="aether-node aether-node-archive">
+                <a href="projects-aether/guides.html" class="aether-card aether-card-archive" title="Project Aether Itch.io Guide-Post Archives" style="background-color: rgba(7, 0, 109, 0.63);">
+                    <span class="aether-card-title">itch.io Guide-Post Archives</span>
+                    <span class="aether-card-desc">Posted Guides for Users and Developers</span>
+                    <span class="aether-card-desc" style="font-size: 10px;">From yours truly</span>
+                </a>
+            </div>
+        </div>
+        <button class="aether-close" id="aether-close" aria-label="Close">&times;</button>
+    </div>
+
+    <div id="exit-focus-btn" tabindex="0" aria-label="Exit focus mode" role="button" title="Exit focus mode">
         Exit Focus Mode
         <div class="shortcut">Ctrl+Alt+F</div>
     </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- BELOW IS THE OLD CONTENT BEFORE THE MAJOR INDEX REDESIGN, KEPT FOR HISTORICAL PURPOSES -->
     <!-- <div class="navbar">
